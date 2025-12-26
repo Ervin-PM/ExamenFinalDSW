@@ -1,0 +1,274 @@
+{
+  "info": {
+    "name": "Sistema de Gestión de Coleccionistas de Láminas",
+    "description": "Colección de pruebas para la API REST del sistema de gestión de álbumes y láminas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Albums",
+      "item": [
+        {
+          "name": "Crear Album",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Panini World Cup 2022\",\n  \"descripcion\": \"Álbum oficial de figuritas del mundial\",\n  \"imagen\": \"https://example.com/album.jpg\",\n  \"fechaLanzamiento\": \"2022-10-01T00:00:00\",\n  \"tipoLaminas\": \"Figuritas\",\n  \"totalLaminas\": 670\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/albums",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Todos los Albums",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Album por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Albums por Tipo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/tipo/Figuritas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "tipo", "Figuritas"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Album",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Panini World Cup 2022 - Actualizado\",\n  \"descripcion\": \"Descripción actualizada\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Album",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Laminas",
+      "item": [
+        {
+          "name": "Crear Lamina",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 1,\n  \"nombre\": \"Messi\",\n  \"descripcion\": \"Lionel Messi - Argentina\",\n  \"imagen\": \"https://example.com/messi.jpg\",\n  \"cantidadObtenida\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Laminas del Album",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Lamina por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Lamina",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cantidadObtenida\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Incrementar Lamina",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas/1/incrementar",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas", "1", "incrementar"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Laminas Faltantes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas/faltantes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas", "faltantes"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Laminas Repetidas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas/repetidas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas", "repetidas"]
+            }
+          }
+        },
+        {
+          "name": "Cargar Laminas desde Listado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeros\": [1, 2, 3, 5, 7, 1, 2]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas/cargar",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas", "cargar"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Lamina",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/albums/1/laminas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "albums", "1", "laminas", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

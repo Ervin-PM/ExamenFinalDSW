@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación API - Sistema de Gestión de Coleccionistas de Láminas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .endpoint h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        .method.get {
+            background: #61affe;
+        }
+        .method.post {
+            background: #49cc90;
+        }
+        .method.put {
+            background: #fca130;
+        }
+        .method.delete {
+            background: #f93e3e;
+        }
+        .path {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+        .description {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .parameters, .request-body, .response {
+            margin-top: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        .parameters h4, .request-body h4, .response h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        .param-item {
+            margin-bottom: 8px;
+            padding: 8px;
+            border-left: 2px solid #764ba2;
+            background: #f8f9fa;
+        }
+        .param-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .param-type {
+            color: #667eea;
+            font-size: 0.9em;
+        }
+        .param-desc {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 3px;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 0.9em;
+            line-height: 1.4;
+            margin-top: 10px;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        tr:hover {
+            background: #e8ebf5;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .note strong {
+            color: #856404;
+        }
+        .note p {
+            color: #856404;
+            margin-bottom: 5px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .success p {
+            color: #155724;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 2px;
+        }
+        .badge.required {
+            background: #f93e3e;
+            color: white;
+        }
+        .badge.optional {
+            background: #50e3c2;
+            color: white;
+        }
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        .base-url {
+            background: #e8ebf5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 API de Gestión de Álbumes y Láminas</h1>
+            <p>Documentación completa del sistema de coleccionistas de láminas</p>
+        </header>
+        
+        <div class="content">
+            <!-- BASE URL -->
+            <div class="section">
+                <h2>URL Base</h2>
+                <div class="base-url">
+                    http://localhost:8080/api
+                </div>
+            </div>
+
+            <!-- INTRODUCCIÓN -->
+            <div class="section">
+                <h2>Introducción</h2>
+                <p>Esta API permite gestionar una colección de álbumes de láminas, con funcionalidades para:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Crear, leer, actualizar y eliminar álbumes</li>
+                    <li>Gestionar láminas dentro de cada álbum</li>
+                    <li>Controlar la cantidad de láminas obtenidas y repetidas</li>
+                    <li>Obtener listados de láminas faltantes</li>
+                    <li>Cargar múltiples láminas desde un listado</li>
+                </ul>
+            </div>
+
+            <!-- ENDPOINTS DE ÁLBUMES -->
+            <div class="section">
+                <h2>👥 Endpoints de Álbumes</h2>
+                
+                <!-- CREATE ALBUM -->
+                <div class="endpoint">
+                    <h3>Crear un nuevo álbum</h3>
+                    <span class="method post">POST</span>
+                    <div class="path">/albums</div>
+                    <p class="description">Crea un nuevo álbum en el sistema.</p>
+                    
+                    <div class="request-body">
+                        <h4>📨 Cuerpo de la Solicitud</h4>
+                        <pre>{
+  "nombre": "Panini World Cup 2022",
+  "descripcion": "Álbum oficial de figuritas del mundial",
+  "imagen": "https://example.com/album.jpg",
+  "fechaLanzamiento": "2022-10-01T00:00:00",
+  "tipoLaminas": "Figuritas",
+  "totalLaminas": 670
+}</pre>
+                    </div>
+                    
+                    <div class="response">
+                        <h4>✅ Respuesta (201 Created)</h4>
+                        <pre>{
+  "id": 1,
+  "nombre": "Panini World Cup 2022",
+  "descripcion": "Álbum oficial de figuritas del mundial",
+  "imagen": "https://example.com/album.jpg",
+  "fechaLanzamiento": "2022-10-01T00:00:00",
+  "tipoLaminas": "Figuritas",
+  "totalLaminas": 670,
+  "fechaCreacion": "2024-12-22T10:30:00",
+  "fechaActualizacion": "2024-12-22T10:30:00"
+}</pre>
+                    </div>
+                </div>
+
+                <!-- GET ALL ALBUMS -->
+                <div class="endpoint">
+                    <h3>Obtener todos los álbumes</h3>
+                    <span class="method get">GET</span>
+                    <div class="path">/albums</div>
+                    <p class="description">Retorna una lista con todos los álbumes registrados.</p>
+                    
+                    <div class="response">
+                        <h4>✅ Respuesta (200 OK)</h4>
+                        <pre>[
+  {
+    "id": 1,
+    "nombre": "Panini World Cup 2022",
+    "descripcion": "Álbum oficial de figuritas del mundial",
+    "imagen": "https://example.com/album.jpg",
+    "fechaLanzamiento": "2022-10-01T00:00:00",
+    "tipoLaminas": "Figuritas",
+    "totalLaminas": 670,
+    "fechaCreacion": "2024-12-22T10:30:00",
+    "fechaActualizacion": "2024-12-22T10:30:00"
+  },
+  ...
+]</pre>
+                    </div>
+                </div>
+
+                <!-- GET ALBUM BY ID -->
+                <div class="endpoint">
+                    <h3>Obtener álbum por ID</h3>
+                    <span class="method get">GET</span>
+                    <div class="path">/albums/{id}</div>
+                    <p class="description">Obtiene los detalles de un álbum específico.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">id</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum a obtener</div>
+                        </div>
+                    </div>
+                    
+                    <div class="response">
+                        <h4>✅ Respuesta (200 OK)</h4>
+                        <pre>{
+  "id": 1,
+  "nombre": "Panini World Cup 2022",
+  "descripcion": "Álbum oficial de figuritas del mundial",
+  "imagen": "https://example.com/album.jpg",
+  "fechaLanzamiento": "2022-10-01T00:00:00",
+  "tipoLaminas": "Figuritas",
+  "totalLaminas": 670,
+  "fechaCreacion": "2024-12-22T10:30:00",
+  "fechaActualizacion": "2024-12-22T10:30:00"
+}</pre>
+                    </div>
+                </div>
+
+                <!-- GET ALBUMS BY TYPE -->
+                <div class="endpoint">
+                    <h3>Obtener álbumes por tipo</h3>
+                    <span class="method get">GET</span>
+                    <div class="path">/albums/tipo/{tipo}</div>
+                    <p class="description">Obtiene todos los álbumes de un tipo específico.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">tipo</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">string</div>
+                            <div class="param-desc">Tipo de láminas (ej: "Figuritas", "Hologramas")</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPDATE ALBUM -->
+                <div class="endpoint">
+                    <h3>Actualizar un álbum</h3>
+                    <span class="method put">PUT</span>
+                    <div class="path">/albums/{id}</div>
+                    <p class="description">Actualiza la información de un álbum existente.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">id</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum a actualizar</div>
+                        </div>
+                    </div>
+                    
+                    <div class="request-body">
+                        <h4>📨 Cuerpo de la Solicitud</h4>
+                        <pre>{
+  "nombre": "Panini World Cup 2022 - Edición Actualizada",
+  "descripcion": "Descripción actualizada"
+}</pre>
+                    </div>
+                </div>
+
+                <!-- DELETE ALBUM -->
+                <div class="endpoint">
+                    <h3>Eliminar un álbum</h3>
+                    <span class="method delete">DELETE</span>
+                    <div class="path">/albums/{id}</div>
+                    <p class="description">Elimina un álbum y todas sus láminas asociadas.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">id</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum a eliminar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENDPOINTS DE LÁMINAS -->
+            <div class="section">
+                <h2>🎫 Endpoints de Láminas</h2>
+                
+                <!-- CREATE LAMINA -->
+                <div class="endpoint">
+                    <h3>Crear una nueva lámina</h3>
+                    <span class="method post">POST</span>
+                    <div class="path">/albums/{albumId}/laminas</div>
+                    <p class="description">Crea una nueva lámina dentro de un álbum.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum propietario</div>
+                        </div>
+                    </div>
+                    
+                    <div class="request-body">
+                        <h4>📨 Cuerpo de la Solicitud</h4>
+                        <pre>{
+  "numero": 1,
+  "nombre": "Messi",
+  "descripcion": "Lionel Messi - Argentina",
+  "imagen": "https://example.com/messi.jpg",
+  "cantidadObtenida": 1
+}</pre>
+                    </div>
+                </div>
+
+                <!-- GET LAMINAS BY ALBUM -->
+                <div class="endpoint">
+                    <h3>Obtener todas las láminas de un álbum</h3>
+                    <span class="method get">GET</span>
+                    <div class="path">/albums/{albumId}/laminas</div>
+                    <p class="description">Retorna todas las láminas de un álbum específico.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GET LAMINA BY ID -->
+                <div class="endpoint">
+                    <h3>Obtener lámina por ID</h3>
+                    <span class="method get">GET</span>
+                    <div class="path">/albums/{albumId}/laminas/{laminaId}</div>
+                    <p class="description">Obtiene los detalles de una lámina específica.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum</div>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-name">laminaId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID de la lámina</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPDATE LAMINA -->
+                <div class="endpoint">
+                    <h3>Actualizar una lámina</h3>
+                    <span class="method put">PUT</span>
+                    <div class="path">/albums/{albumId}/laminas/{laminaId}</div>
+                    <p class="description">Actualiza la información de una lámina existente.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum</div>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-name">laminaId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID de la lámina</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INCREMENT LAMINA -->
+                <div class="endpoint">
+                    <h3>Incrementar cantidad de una lámina</h3>
+                    <span class="method post">POST</span>
+                    <div class="path">/albums/{albumId}/laminas/{laminaId}/incrementar</div>
+                    <p class="description">Incrementa en 1 la cantidad obtenida de una lámina (útil para láminas repetidas).</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum</div>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-name">laminaId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID de la lámina</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DELETE LAMINA -->
+                <div class="endpoint">
+                    <h3>Eliminar una lámina</h3>
+                    <span class="method delete">DELETE</span>
+                    <div class="path">/albums/{albumId}/laminas/{laminaId}</div>
+                    <p class="description">Elimina una lámina del sistema.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum</div>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-name">laminaId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID de la lámina</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GET MISSING LAMINAS -->
+                <div class="endpoint">
+                    <h3>Obtener láminas faltantes</h3>
+                    <span class="method get">GET</span>
+                    <div class="path">/albums/{albumId}/laminas/faltantes</div>
+                    <p class="description">Retorna todas las láminas que aún no se han obtenido (cantidad = 0).</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum</div>
+                        </div>
+                    </div>
+                    
+                    <div class="response">
+                        <h4>✅ Respuesta (200 OK)</h4>
+                        <pre>[
+  {
+    "id": 2,
+    "numero": 2,
+    "nombre": "Neymar",
+    "descripcion": "Neymar - Brasil"
+  },
+  {
+    "id": 3,
+    "numero": 3,
+    "nombre": "Haaland",
+    "descripcion": "Erling Haaland - Noruega"
+  }
+]</pre>
+                    </div>
+                </div>
+
+                <!-- GET DUPLICATE LAMINAS -->
+                <div class="endpoint">
+                    <h3>Obtener láminas repetidas</h3>
+                    <span class="method get">GET</span>
+                    <div class="path">/albums/{albumId}/laminas/repetidas</div>
+                    <p class="description">Retorna las láminas de las cuales se tienen copias repetidas, indicando la cantidad de repetidas.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum</div>
+                        </div>
+                    </div>
+                    
+                    <div class="response">
+                        <h4>✅ Respuesta (200 OK)</h4>
+                        <pre>[
+  {
+    "id": 1,
+    "numero": 1,
+    "nombre": "Messi",
+    "cantidadRepetida": 2
+  },
+  {
+    "id": 4,
+    "numero": 4,
+    "nombre": "Ronaldo",
+    "cantidadRepetida": 1
+  }
+]</pre>
+                    </div>
+                </div>
+
+                <!-- LOAD LAMINAS FROM LIST -->
+                <div class="endpoint">
+                    <h3>Cargar láminas desde listado</h3>
+                    <span class="method post">POST</span>
+                    <div class="path">/albums/{albumId}/laminas/cargar</div>
+                    <p class="description">Carga múltiples láminas desde un listado de números. Incrementa la cantidad si ya existen.</p>
+                    
+                    <div class="parameters">
+                        <h4>📋 Parámetros de Ruta</h4>
+                        <div class="param-item">
+                            <span class="param-name">albumId</span>
+                            <span class="badge required">Requerido</span>
+                            <div class="param-type">integer</div>
+                            <div class="param-desc">ID del álbum</div>
+                        </div>
+                    </div>
+                    
+                    <div class="request-body">
+                        <h4>📨 Cuerpo de la Solicitud</h4>
+                        <pre>{
+  "numeros": [1, 2, 3, 5, 7, 1, 2]
+}</pre>
+                    </div>
+                    
+                    <div class="response">
+                        <h4>✅ Respuesta (200 OK)</h4>
+                        <pre>"Láminas cargadas exitosamente"</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CÓDIGOS DE ESTADO -->
+            <div class="section">
+                <h2>📊 Códigos de Estado HTTP</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Significado</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>200</strong></td>
+                                <td>OK</td>
+                                <td>Solicitud exitosa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>201</strong></td>
+                                <td>Created</td>
+                                <td>Recurso creado exitosamente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>204</strong></td>
+                                <td>No Content</td>
+                                <td>Solicitud exitosa sin contenido de respuesta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>400</strong></td>
+                                <td>Bad Request</td>
+                                <td>Solicitud inválida o parámetros incorrectos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>404</strong></td>
+                                <td>Not Found</td>
+                                <td>Recurso no encontrado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>500</strong></td>
+                                <td>Internal Server Error</td>
+                                <td>Error interno del servidor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ERRORES COMUNES -->
+            <div class="section">
+                <h2>⚠️ Errores Comunes</h2>
+                
+                <div class="endpoint">
+                    <h3>Recurso no encontrado (404)</h3>
+                    <pre>{
+  "status": 404,
+  "mensaje": "Recurso no encontrado",
+  "detalles": "Álbum no encontrado con id: 999",
+  "timestamp": "2024-12-22T10:35:00",
+  "path": "/api/albums/999"
+}</pre>
+                </div>
+
+                <div class="endpoint">
+                    <h3>Argumento inválido (400)</h3>
+                    <pre>{
+  "status": 400,
+  "mensaje": "Argumento inválido",
+  "detalles": "La lámina número 1 ya existe en este álbum",
+  "timestamp": "2024-12-22T10:35:00",
+  "path": "/api/albums/1/laminas"
+}</pre>
+                </div>
+            </div>
+
+            <!-- NOTAS IMPORTANTES -->
+            <div class="section">
+                <h2>📝 Notas Importantes</h2>
+                
+                <div class="note">
+                    <strong>Base de Datos:</strong>
+                    <p>Asegúrate de tener MySQL instalado y ejecutando. La conexión está configurada para localhost:3306 con usuario root y sin contraseña por defecto.</p>
+                </div>
+
+                <div class="note">
+                    <strong>Láminas Faltantes:</strong>
+                    <p>Se consideran faltantes aquellas láminas con cantidad obtenida = 0</p>
+                </div>
+
+                <div class="note">
+                    <strong>Láminas Repetidas:</strong>
+                    <p>Se consideran repetidas aquellas láminas con cantidad obtenida > 1. La cantidad de repetidas = cantidad obtenida - 1</p>
+                </div>
+
+                <div class="success">
+                    <strong>Carga de Láminas en Lote:</strong>
+                    <p>El endpoint de cargar láminas desde listado es muy útil para importar múltiples láminas rápidamente. Si una lámina ya existe, incrementa su cantidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Sistema de Gestión de Coleccionistas de Láminas | Desarrollado con Spring Boot</p>
+        </footer>
+    </div>
+</body>
+</html>
